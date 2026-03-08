@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans text-night-900 bg-sand-50 antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 
+           bg-sunset-500 text-white font-semibold rounded-lg
+           transition-all duration-300 ease-out
+           hover:bg-sunset-600 hover:shadow-lg hover:shadow-sunset-500/25
+           active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 
+           bg-white/10 backdrop-blur-sm border border-white/20 text-white font-semibold rounded-lg
+           transition-all duration-300 ease-out
+           hover:bg-white/20 hover:border-white/30;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 
+           border-2 border-night-900 text-night-900 font-semibold rounded-lg
+           transition-all duration-300 ease-out
+           hover:bg-night-900 hover:text-white;
+  }
+
+  .whatsapp-btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 
+           bg-[#25D366] text-white font-semibold rounded-lg
+           transition-all duration-300 ease-out
+           hover:bg-[#20BA5C] hover:shadow-lg hover:shadow-[#25D366]/30
+           active:scale-[0.98];
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 lg:py-32;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-lg shadow-night-900/5 overflow-hidden
+           transition-all duration-300 ease-out
+           hover:shadow-xl hover:shadow-night-900/10 hover:-translate-y-1;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-sunset-500 to-sand-600 bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+  
+  .shadow-soft {
+    box-shadow: 0 4px 20px -2px rgba(30, 37, 48, 0.08), 
+                0 2px 8px -2px rgba(30, 37, 48, 0.04);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f9f6f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4c4a8;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c4a574;
+}
+
+/* WhatsApp floating button pulse animation */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.whatsapp-pulse::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #25D366;
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  z-index: -1;
+}
