@@ -1,170 +1,100 @@
-import Link from 'next/link';
-import { MapPin, Phone, Mail, MessageCircle, Instagram, Facebook } from 'lucide-react';
+const InstagramIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+  </svg>
+);
 
-const navigation = {
-  tours: [
-    { name: 'Safari Packages', href: '/tours' },
-    { name: 'Zanzibar Tours', href: '/tours?category=zanzibar' },
-    { name: 'Day Trips', href: '/tours?category=daytrips' },
-    { name: 'Custom Itineraries', href: '/contact' },
-  ],
-  company: [
-    { name: 'About Us', href: '/about' },
-    { name: 'Gallery', href: '/gallery' },
-    { name: 'Reviews', href: '/reviews' },
-    { name: 'FAQ', href: '/faq' },
-  ],
-  legal: [
-    { name: 'Terms & Conditions', href: '/terms' },
-    { name: 'Privacy Policy', href: '/privacy' },
-    { name: 'Cancellation Policy', href: '/cancellation' },
-  ]
-};
+const FacebookIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+  </svg>
+);
+
+const WhatsAppIconSmall = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.32 0-4.47-.77-6.2-2.07l-.44-.34-3.28 1.1 1.1-3.28-.34-.44A9.965 9.965 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+  </svg>
+);
 
 export default function Footer() {
-  const whatsappLink = "https://wa.me/255782822197?text=Hi%20Aziz!%20I%20have%20a%20question%20about%20your%20tours.";
-
   return (
-    <footer className="bg-night-950 text-white">
-      {/* Main Footer */}
-      <div className="container-custom py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-sunset-500 flex items-center justify-center">
-                <span className="text-2xl">🦁</span>
-              </div>
-              <div>
-                <span className="text-xl font-display font-bold">JustAziz</span>
-                <span className="block text-xs uppercase tracking-wider text-night-400">Tours</span>
-              </div>
-            </Link>
-            <p className="text-night-400 text-sm leading-relaxed mb-6">
-              Authentic Tanzania safari experiences led by locals. 
-              From the Serengeti to Zanzibar, we make your African dream a reality.
-            </p>
-            
-            {/* Social Links */}
-            <div className="flex gap-4">
-              <a 
-                href="#" 
-                className="w-10 h-10 rounded-lg bg-night-800 flex items-center justify-center text-night-400 hover:bg-sunset-500 hover:text-white transition-colors"
-              >
-                <Instagram className="w-5 h-5" />
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-grid">
+          {/* Brand */}
+          <div className="footer-brand">
+            <a href="/" className="footer-logo">🦁 JustAziz Tours</a>
+            <p>Authentic Tanzania safari experiences led by locals. From the Serengeti to Zanzibar, we make your African dream a reality.</p>
+            <div className="footer-socials">
+              <a href="https://www.instagram.com/justaziztours" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <InstagramIcon />
               </a>
-              <a 
-                href="#" 
-                className="w-10 h-10 rounded-lg bg-night-800 flex items-center justify-center text-night-400 hover:bg-sunset-500 hover:text-white transition-colors"
-              >
-                <Facebook className="w-5 h-5" />
+              <a href="https://www.facebook.com/justaziztours" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <FacebookIcon />
               </a>
-              <a 
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 rounded-lg bg-night-800 flex items-center justify-center text-night-400 hover:bg-[#25D366] hover:text-white transition-colors"
-              >
-                <MessageCircle className="w-5 h-5" />
+              <a href="https://wa.me/255758345905" aria-label="WhatsApp">
+                <WhatsAppIconSmall />
               </a>
             </div>
           </div>
 
-          {/* Tours Links */}
+          {/* Tours */}
           <div>
-            <h4 className="font-display font-bold text-lg mb-6">Tours</h4>
-            <ul className="space-y-3">
-              {navigation.tours.map((item) => (
-                <li key={item.name}>
-                  <Link 
-                    href={item.href}
-                    className="text-night-400 hover:text-sand-400 transition-colors text-sm"
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
+            <h4>Tours</h4>
+            <ul>
+              <li><a href="#tours">Safari Packages</a></li>
+              <li><a href="https://wa.me/255758345905?text=Hi%20Aziz!%20I'm%20interested%20in%20Zanzibar%20tours.">Zanzibar Tours</a></li>
+              <li><a href="https://wa.me/255758345905?text=Hi%20Aziz!%20I'm%20interested%20in%20day%20trips.">Day Trips</a></li>
+              <li><a href="https://wa.me/255758345905?text=Hi%20Aziz!%20I'd%20like%20a%20custom%20itinerary.">Custom Itineraries</a></li>
             </ul>
           </div>
 
-          {/* Company Links */}
+          {/* Company */}
           <div>
-            <h4 className="font-display font-bold text-lg mb-6">Company</h4>
-            <ul className="space-y-3">
-              {navigation.company.map((item) => (
-                <li key={item.name}>
-                  <Link 
-                    href={item.href}
-                    className="text-night-400 hover:text-sand-400 transition-colors text-sm"
-                  >
-                    {item.name}
-                  </Link>
-                </li>
-              ))}
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#reviews">Reviews</a></li>
+              <li><a href="#tours">Gallery</a></li>
+              <li><a href="#contact">FAQ</a></li>
             </ul>
           </div>
 
-          {/* Contact Info */}
+          {/* Contact */}
           <div>
-            <h4 className="font-display font-bold text-lg mb-6">Contact</h4>
-            <ul className="space-y-4">
-              <li>
-                <a 
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-night-400 hover:text-[#25D366] transition-colors group"
-                >
-                  <MessageCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <p className="text-sm">WhatsApp (Fastest)</p>
-                    <p className="text-white group-hover:text-[#25D366]">+255 782 822 197</p>
-                  </div>
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="mailto:info@justaziz.tours"
-                  className="flex items-start gap-3 text-night-400 hover:text-sand-400 transition-colors"
-                >
-                  <Mail className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <p className="text-sm">Email</p>
-                    <p className="text-white">info@justaziz.tours</p>
-                  </div>
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-night-400">
-                <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-sm">Office</p>
-                  <p className="text-white">Stone Town, Zanzibar</p>
-                  <p className="text-white">Tanzania</p>
-                </div>
-              </li>
-            </ul>
+            <h4>Contact</h4>
+            <div className="footer-contact-item">
+              <div className="icon">💬</div>
+              <div className="info">
+                <div className="label">WhatsApp (Fastest)</div>
+                <a href="https://wa.me/255758345905">+255 758 345 905</a>
+              </div>
+            </div>
+            <div className="footer-contact-item">
+              <div className="icon">📍</div>
+              <div className="info">
+                <div className="label">Office</div>
+                <span>Stone Town, Zanzibar</span>
+                <span>Tanzania</span>
+              </div>
+            </div>
+            <div className="footer-contact-item">
+              <div className="icon">📷</div>
+              <div className="info">
+                <div className="label">Follow Us</div>
+                <a href="https://www.instagram.com/justaziztours" target="_blank" rel="noopener noreferrer">@justaziztours</a>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-night-800">
-        <div className="container-custom py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-night-500 text-sm">
-              © {new Date().getFullYear()} JustAziz Tours. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6">
-              {navigation.legal.map((item) => (
-                <Link 
-                  key={item.name}
-                  href={item.href}
-                  className="text-night-500 hover:text-night-300 transition-colors text-sm"
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </div>
+        <div className="footer-bottom">
+          <p>&copy; 2026 JustAziz Tours. All rights reserved.</p>
+          <div className="footer-bottom-links">
+            <a href="#">Terms &amp; Conditions</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Cancellation Policy</a>
           </div>
         </div>
       </div>
