@@ -1,121 +1,86 @@
-import Link from 'next/link';
-import { Clock, Users, Sparkles, ArrowRight } from 'lucide-react';
-import { tours } from '@/data/tours';
+const tours = [
+  {
+    image: 'https://images.unsplash.com/photo-1535941339077-2dd1c7963098?w=600&q=75',
+    alt: 'Camping Safari',
+    badge: '🏕️ Adventure',
+    name: 'Adventure Camping Safari',
+    duration: '3 Days / 2 Nights',
+    location: 'Serengeti & Ngorongoro',
+    features: [
+      'Full-day game drives in Serengeti',
+      'Ngorongoro Crater descent',
+      'Authentic bush camping',
+    ],
+    price: '$1,122',
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=600&q=75',
+    alt: 'Lodge Safari',
+    badge: '🏨 Comfort',
+    name: 'Comfort Lodge Safari',
+    duration: '3 Days / 2 Nights',
+    location: 'Serengeti & Ngorongoro',
+    features: [
+      'Comfortable lodge accommodation',
+      'Full-day Serengeti game drives',
+      'Ngorongoro Crater exploration',
+    ],
+    price: '$1,563',
+  },
+  {
+    image: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=600&q=75',
+    alt: 'Luxury Glamping Safari',
+    badge: '✨ Luxury',
+    name: 'Luxury Glamping Safari',
+    duration: '3 Days / 2 Nights',
+    location: 'Ultimate Serengeti',
+    features: [
+      'Luxury glamping with en-suite',
+      'Extended Ngorongoro Crater drives',
+      'Private guide throughout',
+    ],
+    price: '$2,237',
+  },
+];
 
 export default function FeaturedTours() {
-  const featuredTours = tours.filter(tour => tour.featured);
-
   return (
-    <section className="section-padding bg-sand-50">
-      <div className="container-custom">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block text-sunset-500 font-semibold uppercase tracking-wider text-sm mb-4">
-            Our Safari Packages
-          </span>
-          <h2 className="font-display text-4xl md:text-5xl text-night-900 font-bold mb-6">
-            Choose Your Adventure
-          </h2>
-          <p className="text-night-600 text-lg">
-            From budget-friendly camping under the stars to luxury glamping with personal chefs. 
-            All include our signature hot air balloon experience over the Serengeti.
-          </p>
+    <section id="tours">
+      <div className="container">
+        <div className="section-header">
+          <div className="section-label">Our Safari Packages</div>
+          <h2 className="section-title">Choose Your Adventure</h2>
+          <p className="section-desc">From budget-friendly camping under the stars to luxury glamping with personal chefs. Hot air balloon experience available as an add-on.</p>
         </div>
-
-        {/* Tour Cards Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featuredTours.map((tour, index) => (
-            <div
-              key={tour.id}
-              className="card group"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              {/* Image */}
-              <div className="relative h-64 overflow-hidden">
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                  style={{ backgroundImage: `url('${tour.images[0]}')` }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-night-900/80 via-transparent to-transparent" />
-                
-                {/* Badge */}
-                {tour.hasHotAirBalloon && (
-                  <div className="absolute top-4 left-4 flex items-center gap-1.5 px-3 py-1.5 bg-sunset-500 text-white text-xs font-semibold rounded-full">
-                    <Sparkles className="w-3 h-3" />
-                    Hot Air Balloon Included
-                  </div>
-                )}
-
-                {/* Price Tag */}
-                <div className="absolute bottom-4 left-4 right-4">
-                  <div className="flex items-end justify-between">
-                    <div>
-                      <p className="text-white/70 text-sm">{tour.duration}</p>
-                      <h3 className="text-white font-display text-xl font-bold">
-                        {tour.name}
-                      </h3>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-white/70 text-xs">from</p>
-                      <p className="text-white font-bold text-2xl">
-                        ${tour.pricePerPerson.toLocaleString()}
-                      </p>
-                      <p className="text-white/70 text-xs">per person</p>
-                    </div>
-                  </div>
-                </div>
+        <div className="tours-grid">
+          {tours.map((tour) => (
+            <div className="tour-card fade-up" key={tour.name}>
+              <div className="tour-card-img">
+                <img src={tour.image} alt={tour.alt} />
+                <div className="tour-badge">{tour.badge}</div>
               </div>
-
-              {/* Content */}
-              <div className="p-6">
-                <p className="text-night-600 text-sm mb-4 line-clamp-2">
-                  {tour.tagline}
-                </p>
-
-                {/* Quick Info */}
-                <div className="flex items-center gap-4 text-sm text-night-500 mb-6">
-                  <div className="flex items-center gap-1.5">
-                    <Clock className="w-4 h-4" />
-                    {tour.duration.split('/')[0]}
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Users className="w-4 h-4" />
-                    {tour.groupSize}
-                  </div>
+              <div className="tour-card-body">
+                <h3>{tour.name}</h3>
+                <div className="tour-meta">
+                  <span>{tour.duration}</span>
+                  <span>{tour.location}</span>
                 </div>
-
-                {/* Highlights Preview */}
-                <ul className="space-y-2 mb-6">
-                  {tour.highlights.slice(0, 3).map((highlight, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-night-600">
-                      <span className="w-1.5 h-1.5 rounded-full bg-savanna-500 mt-1.5 flex-shrink-0" />
-                      {highlight}
-                    </li>
+                <ul className="tour-features">
+                  {tour.features.map((f) => (
+                    <li key={f}>{f}</li>
                   ))}
                 </ul>
-
-                {/* CTA */}
-                <Link
-                  href={`/tours/${tour.slug}`}
-                  className="flex items-center justify-center gap-2 w-full py-3 bg-night-900 text-white font-semibold rounded-lg transition-all hover:bg-night-800 group/btn"
-                >
-                  View Details
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
-                </Link>
+                <div className="tour-price">
+                  <span className="from">from</span>
+                  <span className="amount">{tour.price}</span>
+                  <span className="per">/ person</span>
+                </div>
               </div>
             </div>
           ))}
         </div>
-
-        {/* View All Tours Link */}
-        <div className="text-center mt-12">
-          <Link
-            href="/tours"
-            className="inline-flex items-center gap-2 text-sunset-600 font-semibold hover:text-sunset-700 transition-colors"
-          >
-            View All Tours
-            <ArrowRight className="w-5 h-5" />
-          </Link>
+        <div className="view-all-btn">
+          <a href="https://wa.me/255758345905?text=Hi%20Aziz!%20I'd%20like%20to%20see%20all%20your%20tour%20options.%20Can%20you%20send%20me%20the%20full%20list%3F" className="btn btn-gold">Request Full Tour List</a>
         </div>
       </div>
     </section>

@@ -1,60 +1,28 @@
-import Link from 'next/link';
-import { MessageCircle, Calendar, ArrowRight } from 'lucide-react';
+const WHATSAPP_LINK = "https://wa.me/255758345905?text=Hi%20Aziz!%20I%20found%20your%20website%20and%20I'm%20interested%20in%20a%20safari.%20Can%20you%20help%3F";
+
+const WhatsAppIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.32 0-4.47-.77-6.2-2.07l-.44-.34-3.28 1.1 1.1-3.28-.34-.44A9.965 9.965 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+  </svg>
+);
 
 export default function CTASection() {
-  const whatsappLink = "https://wa.me/255782822197?text=Hi%20Aziz!%20I%20found%20your%20website%20and%20I'm%20interested%20in%20a%20safari.%20Can%20you%20help%3F";
-
   return (
-    <section className="relative py-24 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1535941339077-2dd1c7963098?w=1920')`,
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-night-900/90 via-night-900/80 to-night-900/70" />
-      </div>
-
-      <div className="container-custom relative z-10">
-        <div className="max-w-3xl">
-          <span className="inline-block text-sand-400 font-semibold uppercase tracking-wider text-sm mb-4">
-            Ready for Africa?
-          </span>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-white font-bold mb-6 leading-tight">
-            Let's Plan Your
-            <span className="text-gradient bg-gradient-to-r from-sand-400 to-sunset-400 bg-clip-text text-transparent"> Dream Safari</span>
-          </h2>
-          <p className="text-xl text-white/80 mb-10 max-w-xl">
-            Send us a message and within 24 hours you'll have a personalized itinerary 
-            crafted just for you. No obligation, no pressure - just real advice from locals who care.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4">
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="whatsapp-btn text-lg px-8 py-4"
-            >
-              <MessageCircle className="w-5 h-5" />
-              Chat on WhatsApp
-            </a>
-            <Link
-              href="/book"
-              className="btn-secondary text-lg px-8 py-4"
-            >
-              <Calendar className="w-5 h-5" />
-              Book Online
-            </Link>
-          </div>
-
-          <p className="text-white/50 text-sm mt-6 flex items-center gap-2">
-            <span className="w-2 h-2 bg-savanna-400 rounded-full animate-pulse" />
-            Usually responds within 2 hours
-          </p>
+    <section className="cta-section" id="contact">
+      <div className="container">
+        <div className="section-header">
+          <div className="section-label" style={{ color: 'var(--sunset-400)' }}>Ready for Africa?</div>
+          <h2 className="section-title">Let&apos;s Plan Your Dream Safari</h2>
+          <p className="section-desc">Send us a message and within 24 hours you&apos;ll have a personalized itinerary crafted just for you. No obligation, no pressure — just real advice from locals who care.</p>
         </div>
+        <div className="cta-btns">
+          <a href={WHATSAPP_LINK} className="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon />
+            Chat on WhatsApp
+          </a>
+        </div>
+        <p className="response-note">Usually responds within 2 hours</p>
       </div>
     </section>
   );
